@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield — Smart Cyber Safety Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="#landing" class="nav-brand" aria-label="CyberShield Home">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>CyberShield</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <!-- Populated dynamically based on role -->
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#help" class="btn-get-help" id="nav-get-help">Get help</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <!-- Populated dynamically -->
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Dynamic views rendered here -->
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-helplines">
+        <p><strong>Need urgent help right now?</strong> Talk to a trusted adult, or call <strong>Childline 1098</strong> or the <strong>National Cyber Crime Helpline 1930</strong>.</p>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="#learn">Scenario Simulator</a></li>
+            <li><a href="#challenge">Fake or Real</a></li>
+            <li><a href="#score">Cyber Safety Score</a></li>
+            <li><a href="#guidance">What should I do now?</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#help">Get Help Hub</a></li>
+            <li><a href="#help/ask">Ask a Question</a></li>
+            <li><a href="#help/report">Confidential Report</a></li>
+            <li><a href="#track">Track a Report</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Schools</h4>
+          <ul>
+            <li><a href="#login">Staff &amp; Admin Login</a></li>
+            <li><a href="#staff">Safeguarding Queue</a></li>
+            <li><a href="#insights">School Insights</a></li>
+            <li><a href="#privacy">Privacy &amp; Anonymity</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CyberShield v1.0 &middot; Smart Cyber Safety Platform for School Students. Fictional training scenarios only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/content.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
