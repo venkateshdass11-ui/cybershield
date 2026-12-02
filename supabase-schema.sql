@@ -5,6 +5,7 @@ create table if not exists public.schools (
   name text not null,
   domain text not null,
   admin_email text not null,
+  admin_password text,
   status text not null default 'pending', -- 'pending' | 'approved' | 'rejected'
   created_at timestamptz default now()
 );

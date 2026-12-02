@@ -444,6 +444,10 @@
                 <label class="form-label" for="sch-admin" style="color:#F5F5F7;">School Coordinator / Admin Email</label>
                 <input class="form-input" id="sch-admin" type="email" placeholder="e.g. principal@xaviers.edu.in" style="background:#000000;color:#F5F5F7;border-color:rgba(255,255,255,0.2);" required />
               </div>
+              <div class="form-group">
+                <label class="form-label" for="sch-password" style="color:#F5F5F7;">School Staff Password</label>
+                <input class="form-input" id="sch-password" type="password" placeholder="Create password for staff login" style="background:#000000;color:#F5F5F7;border-color:rgba(255,255,255,0.2);" required />
+              </div>
               <button type="submit" class="btn-primary" style="width:100%;">Submit for Approval</button>
             </form>
             <div id="reg-school-status" style="margin-top:16px;"></div>
@@ -457,7 +461,8 @@
       const res = await window.CyberSupabase.registerSchool({
         name: document.getElementById('sch-name').value,
         domain: document.getElementById('sch-domain').value,
-        adminEmail: document.getElementById('sch-admin').value
+        adminEmail: document.getElementById('sch-admin').value,
+        adminPassword: document.getElementById('sch-password').value
       });
       document.getElementById('reg-school-status').innerHTML = `
         <div class="feedback-panel feedback-safe" style="margin-top:0;color:#1D1D1F;">

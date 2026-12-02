@@ -38,12 +38,13 @@
   window.CyberSupabase = {
     client: sb,
 
-    async registerSchool({ name, domain, adminEmail }) {
+    async registerSchool({ name, domain, adminEmail, adminPassword }) {
       const cleanDomain = domain.trim().toLowerCase().replace(/^@/, '');
       const record = {
         name: name.trim(),
         domain: cleanDomain,
         admin_email: adminEmail.trim().toLowerCase(),
+        admin_password: adminPassword,
         status: 'pending'
       };
 
@@ -225,6 +226,9 @@
         }
         if (matched.status !== 'approved') {
           return { ok: false, error: 'Your school registration is pending Admin approval. You can access the Teacher Dashboard once approved.' };
+        }
+        if (matched.admin_password && matched.admin_password !== password) {
+          return { ok: false, error: 'Incorrect password for this school.' };
         }
         return { ok: true, role: 'teacher', name: emailLower.split('@')[0], school: matched.name };
       } else {
