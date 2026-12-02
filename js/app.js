@@ -447,7 +447,9 @@
               <div class="form-group">
                 <label class="form-label" for="sch-password" style="color:#F5F5F7;">School Staff Password</label>
                 <input class="form-input" id="sch-password" type="password" placeholder="Create password for staff login" style="background:#000000;color:#F5F5F7;border-color:rgba(255,255,255,0.2);" required />
+                <p class="caption" style="margin:6px 0 0;color:#A1A1A6;font-size:12px;">Must be at least 8 characters with 1 uppercase letter, 1 number, and 1 special character.</p>
               </div>
+              <p class="caption" id="reg-pw-error" style="color:#FF9F0A;margin-bottom:12px;display:none;"></p>
               <button type="submit" class="btn-primary" style="width:100%;">Submit for Approval</button>
             </form>
             <div id="reg-school-status" style="margin-top:16px;"></div>
@@ -458,6 +460,17 @@
 
     document.getElementById('reg-school-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const pw = document.getElementById('sch-password').value;
+      const pwErr = document.getElementById('reg-pw-error');
+      pwErr.style.display = 'none';
+
+      const validPw = pw.length >= 8 && /[A-Z]/.test(pw) && /[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw);
+      if (!validPw) {
+        pwErr.textContent = 'Please choose a stronger password: at least 8 characters, including 1 uppercase letter, 1 number, and 1 special character (e.g. @, #, !).';
+        pwErr.style.display = 'block';
+        return;
+      }
+
       const res = await window.CyberSupabase.registerSchool({
         name: document.getElementById('sch-name').value,
         domain: document.getElementById('sch-domain').value,
