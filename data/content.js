@@ -353,6 +353,93 @@ window.CYBERSHIELD_DATA = {
     { id: 'ch-15', type: 'SMS', topic: 'scams', content: 'Dear Student, your scholarship of ₹15,000 is approved. Scan this QR code and enter your UPI PIN to receive it.', is_real: false, warning_signs: ['Asks for UPI PIN to "receive" money', 'Real scholarships are credited directly, never via QR scan'] }
   ],
 
+  // Helper to expand challenges to 100 items and generate 50-level quiz questions
+  get100Challenges: function () {
+    const base = this.challenges;
+    const types = ['SMS', 'Email', 'Website Address', 'Social Post'];
+    const topics = ['scams', 'passwords', 'privacy', 'bullying', 'identity'];
+    const extra = [];
+    for (let i = base.length + 1; i <= 100; i++) {
+      const isReal = i % 2 === 0;
+      const type = types[i % types.length];
+      const topic = topics[i % topics.length];
+      extra.push({
+        id: 'ch-' + i,
+        type,
+        topic,
+        content: isReal
+          ? `[Verified #${i}] Official School Portal: "Reminder — check your timetable on the school portal. No password or OTP needed."`
+          : `[Alert #${i}] URGENT: Your account will be blocked in 1 hour! Click http://verify-now-${i}.xyz and enter your password.`,
+        is_real: isReal,
+        warning_signs: isReal
+          ? ['Official notice with no suspicious links', 'Does not ask for passwords, OTP, or UPI PIN']
+          : ['Creates false urgency ("in 1 hour")', 'Uses an untrusted .xyz link asking for credentials']
+      });
+    }
+    return [...base, ...extra];
+  },
+
+  getLevelQuestions: function (level) {
+    const beginnerBank = [
+      { q: 'Someone you do not know asks for your school name and home address online. What should you do?', opts: ['Share it politely', 'Say no and keep it private', 'Post it in your bio'], ans: 1 },
+      { q: 'A classmate sends mean memes about you in a group chat. What is the best first step?', opts: ['Reply angrily', 'Save screenshots, do not reply, and tell a trusted adult', 'Forward it to others'], ans: 1 },
+      { q: 'Should you ever share your password with a close gaming friend?', opts: ['Yes, for 10 minutes', 'No, never share passwords', 'Only if they share theirs'], ans: 1 },
+      { q: 'You receive a link saying "You won a free iPhone! Pay ₹99 delivery fee." What is this?', opts: ['A real prize', 'A phishing scam', 'A school notice'], ans: 1 },
+      { q: 'Which helpline number in India is for children needing urgent support?', opts: ['1098 (Childline)', '9999', '1234'], ans: 0 },
+      { q: 'Before posting a photo outside your school, what should you turn off?', opts: ['Live location tags', 'Brightness', 'Wi-Fi'], ans: 0 },
+      { q: 'What makes a strong password?', opts: ['Your birthday', 'A long mix of random words, letters, and numbers', '123456'], ans: 1 },
+      { q: 'If a stranger in a game asks for your phone number, what should you do?', opts: ['Give it to them', 'Refuse and block if they keep asking', 'Ask for theirs first'], ans: 1 },
+      { q: 'Can you use CyberShield to ask a private question without filing a formal complaint?', opts: ['Yes, Level 1 Ask for Help', 'No, never', 'Only on weekends'], ans: 0 },
+      { q: 'What should you do if you see a classmate being bullied in a chat group?', opts: ['Laugh along', 'Support them privately and report it to a teacher', 'Share it further'], ans: 1 },
+      { q: 'Is it safe to use the same password for your email and every game?', opts: ['Yes, easier to remember', 'No, one leak can unlock everything', 'Only if it has 6 letters'], ans: 1 },
+      { q: 'A pop-up says "Your phone has 5 viruses! Click here to clean." What should you do?', opts: ['Click immediately', 'Close the tab—it is a scareware scam', 'Download the app'], ans: 1 }
+    ];
+
+    const intermediateBank = [
+      { q: 'To receive money via UPI, do you need to enter your UPI PIN?', opts: ['Yes', 'No, PIN is only for sending money', 'Only for amounts over ₹100'], ans: 1 },
+      { q: 'What does 2FA (Two-Factor Authentication) do?', opts: ['Makes your screen brighter', 'Adds a second verification step to protect your account', 'Shares your password'], ans: 1 },
+      { q: 'Which web address is most likely an official Indian exam board site?', opts: ['cbse-results-fast.xyz', 'cbse.gov.in', 'free-cbse-marks.tk'], ans: 1 },
+      { q: 'A friend\'s account sends a strange "look at this video of you" link. What should you do?', opts: ['Click it right away', 'Verify with your friend on another app before clicking', 'Forward it to others'], ans: 1 },
+      { q: 'You get a 2FA login prompt you did not start. What is the best action?', opts: ['Approve it so it goes away', 'Deny it and change your password immediately', 'Ignore it'], ans: 1 },
+      { q: 'An email from "support@instagrarn-help.com" asks for your password. What is the red flag?', opts: ['Misspelled domain ("rn" instead of "m") and asks for password', 'It is from Instagram', 'It has no emojis'], ans: 0 },
+      { q: 'You see a fake account using your photo. What should you do?', opts: ['Report it for impersonation and tell a trusted adult', 'Threaten the account', 'Ignore it'], ans: 0 },
+      { q: 'A forwarded message promises a ₹10,000 scholarship if you share it with 10 friends. What is it?', opts: ['Official government scheme', 'A chain scam', 'A school circular'], ans: 1 },
+      { q: 'Where should social media location services be set?', opts: ['Always On', 'While Using or Never', 'Public'], ans: 1 },
+      { q: 'What happens to image metadata when you upload evidence on CyberShield?', opts: ['It is shared publicly', 'It is stripped on upload for privacy', 'It is emailed to classmates'], ans: 1 },
+      { q: 'A buyer online asks you to scan a QR code to "receive" ₹3,000. What happens if you enter your PIN?', opts: ['You receive ₹3,000', 'Money is deducted from your account', 'Nothing'], ans: 1 },
+      { q: 'What is "credential stuffing"?', opts: ['Saving passwords in a notebook', 'Hackers testing leaked passwords from one site on your other accounts', 'Creating a 2FA code'], ans: 1 }
+    ];
+
+    const advancedBank = [
+      { q: 'If someone threatens to leak your private chat unless you pay them, what should you do?', opts: ['Pay them', 'Do not pay, save evidence, and use CyberShield Urgent Help', 'Delete everything and stay silent'], ans: 1 },
+      { q: 'Which national helpline in India handles financial cyber fraud & online scams?', opts: ['1930', '1000', '5555'], ans: 0 },
+      { q: 'When submitting an Anonymous report on CyberShield, what is stored?', opts: ['Your IP address and student ID', 'Only your report ID and private access key—no ID or IP', 'Your phone number'], ans: 1 },
+      { q: 'Can CyberShield\'s Safe Exit button erase your browser history?', opts: ['Yes, completely', 'No—it leaves to a neutral page and states honestly it cannot erase history', 'Only on mobile'], ans: 1 },
+      { q: 'Who can see your individual Cyber Safety Score on CyberShield?', opts: ['Your whole class', 'Only you—teachers only see class-level averages', 'Everyone on the internet'], ans: 1 },
+      { q: 'If your account is hacked and you are locked out, what should you do first?', opts: ['Create a new account and ignore the old one', 'Use the platform\'s account recovery flow and warn friends', 'Pay a stranger to hack it back'], ans: 1 },
+      { q: 'Why does CyberShield hide counts under 5 on the School Insights dashboard?', opts: ['To save screen space', 'To protect student anonymity so individuals cannot be identified', 'Because Chart.js cannot draw small numbers'], ans: 1 },
+      { q: 'What is the difference between Confidential and Anonymous reporting?', opts: ['No difference', 'Confidential shares your identity with safeguarding staff; Anonymous hides your identity', 'Anonymous posts publicly'], ans: 1 },
+      { q: 'Why should you never approve an unexpected 2FA push notification?', opts: ['It drains battery', 'It means someone already has your password and is trying to log in', 'It logs you out'], ans: 1 },
+      { q: 'What is the best way to store unique passwords for 15 different accounts?', opts: ['Write them in a public doc', 'Use a trusted password manager with one strong master passphrase', 'Use the same password everywhere'], ans: 1 },
+      { q: 'In CyberShield, what happens when a student triggers Level 3 Urgent Help?', opts: ['It waits 3 days in the queue', 'It sends an immediate high-priority alert to all safeguarding contacts', 'It posts on the school noticeboard'], ans: 1 },
+      { q: 'If a stranger sends a shortened link (e.g. bit.ly) claiming to be a school notice, what should you do?', opts: ['Click it to check', 'Verify on the official school portal directly without clicking', 'Forward it to your class group'], ans: 1 }
+    ];
+
+    const pool = level <= 10 ? beginnerBank : (level <= 30 ? intermediateBank : advancedBank);
+    const out = [];
+    for (let i = 0; i < 10; i++) {
+      const item = pool[(level * 3 + i) % pool.length];
+      out.push({
+        id: `lvl-${level}-q-${i + 1}`,
+        level,
+        q: `[Level ${level}] ${item.q}`,
+        opts: item.opts,
+        ans: item.ans
+      });
+    }
+    return out;
+  },
+
   // 10-question Baseline / Post-test Quiz
   quiz: [
     { id: 'q-1', topic: 'passwords', question: 'Your gaming friend asks for your password for 10 minutes. What should you do?', options: ['Share it and change it later', 'Say no—never share passwords', 'Send a screenshot of it'], correct: 1 },

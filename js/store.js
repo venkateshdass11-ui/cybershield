@@ -24,9 +24,9 @@
     customChallenges: [],
     retentionDays: 365,
     students: [
-      { id: 'stu-1', name: 'Aarav Sharma', classGrade: '9', section: 'B', rollNo: '14' },
-      { id: 'stu-2', name: 'Meera Krishnan', classGrade: '8', section: 'A', rollNo: '07' },
-      { id: 'stu-3', name: 'Rohan Mehta', classGrade: '10', section: 'C', rollNo: '22' }
+      { id: 'stu-1', name: 'Aarav Sharma', classGrade: '9', section: 'B', rollNo: '14', mobile: '9876543210', status: 'approved' },
+      { id: 'stu-2', name: 'Meera Krishnan', classGrade: '8', section: 'A', rollNo: '07', mobile: '9876501234', status: 'approved' },
+      { id: 'stu-3', name: 'Rohan Mehta', classGrade: '10', section: 'C', rollNo: '22', mobile: '9812345678', status: 'approved' }
     ]
   };
 
@@ -165,13 +165,49 @@
             name: parts[0],
             classGrade: parts[1],
             section: parts[2],
-            rollNo: parts[3]
+            rollNo: parts[3],
+            mobile: parts[4] || '',
+            status: 'pending_enquiry'
           });
           added += 1;
         }
       });
       saveState();
       return added;
+    },
+    saveStudentForEnquiry: ({ id, name, classGrade, section, rollNo, mobile }) => {
+      if (id) {
+        const target = state.students.find(s => s.id === id);
+        if (target) {
+          target.name = name;
+          target.classGrade = classGrade;
+          target.section = section;
+          target.rollNo = rollNo;
+          target.mobile = mobile;
+          target.status = 'pending_enquiry';
+          saveState();
+          return target;
+        }
+      }
+      const created = {
+        id: 'stu-' + Date.now(),
+        name,
+        classGrade,
+        section,
+        rollNo,
+        mobile,
+        status: 'pending_enquiry'
+      };
+      state.students.unshift(created);
+      saveState();
+      return created;
+    },
+    setStudentStatus: (id, status) => {
+      const target = state.students.find(s => s.id === id);
+      if (target) {
+        target.status = status;
+        saveState();
+      }
     },
     submitHelpRequest: ({ level, category, description, when, platform, mode, evidence }) => {
       const id = generateReportId();
@@ -196,6 +232,9 @@
       };
       state.reports.unshift(report);
       saveState();
+      if (window.CyberSupabase && window.CyberSupabase.saveHelpRequestToSupabase) {
+        window.CyberSupabase.saveHelpRequestToSupabase(report);
+      }
       return { id, accessKey, report };
     },
     findReport: (id, key) => {
