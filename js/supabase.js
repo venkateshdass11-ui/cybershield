@@ -139,6 +139,15 @@
       return false;
     },
 
+    async updateStudentScoreInSupabase(studentName, score) {
+      if (!sb || !studentName) return false;
+      try {
+        const { error } = await sb.from('students').update({ score }).eq('name', studentName);
+        return !error;
+      } catch {}
+      return false;
+    },
+
     async syncLocalToSupabase() {
       if (!sb) return { ok: false, error: 'Supabase client not loaded.' };
       const localStudents = window.CyberStore ? window.CyberStore.getState().students : [];
@@ -207,14 +216,17 @@
           } catch {}
         }
 
-        // Fallback: check approved school domain
+        // Check approved school domain
         const domain = emailLower.split('@')[1];
         const schools = await this.listSchools();
         const matched = schools.find(s => s.domain === domain);
-        if (matched && matched.status !== 'approved') {
-          return { ok: false, error: 'Your school is pending admin approval.' };
+        if (!matched) {
+          return { ok: false, error: 'This school domain is not registered yet. Please register your school first.' };
         }
-        return { ok: true, role: 'teacher', name: emailLower.split('@')[0], school: matched ? matched.name : 'School' };
+        if (matched.status !== 'approved') {
+          return { ok: false, error: 'Your school registration is pending Admin approval. You can access the Teacher Dashboard once approved.' };
+        }
+        return { ok: true, role: 'teacher', name: emailLower.split('@')[0], school: matched.name };
       } else {
         // Student login via School Identity Card / Roll No
         const cardId = id.toUpperCase();
@@ -242,11 +254,11 @@
         );
         if (found) {
           if (found.status && found.status !== 'approved') {
-            return { ok: false, error: 'Your student record is pending Admin enquiry approval.' };
+            return { ok: false, error: 'Your student record is still pending Admin enquiry approval. Please check back soon.' };
           }
           return { ok: true, role: 'student', name: found.name, classGrade: `Class ${found.classGrade}${found.section}` };
         }
-        return { ok: false, error: 'School ID Card not found in your school\'s uploaded roster.' };
+        return { ok: false, error: 'We could not find that School ID Card or Roll Number in your school\'s approved roster. Please check with your teacher.' };
       }
     }
   };

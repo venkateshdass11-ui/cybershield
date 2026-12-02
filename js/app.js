@@ -355,11 +355,8 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="login-pw" style="color:#F5F5F7;">Password</label>
-                <input class="form-input" id="login-pw" type="password" placeholder="e.g. test123" style="background:#000000;color:#F5F5F7;border-color:rgba(255,255,255,0.2);" required />
+                <input class="form-input" id="login-pw" type="password" placeholder="Enter password" style="background:#000000;color:#F5F5F7;border-color:rgba(255,255,255,0.2);" required />
               </div>
-              <p class="caption" id="login-sample-hint" style="color:#A1A1A6;margin-bottom:16px;font-size:12px;">
-                Sample Student: <code style="color:#F5F5F7;">9B-14</code> / <code style="color:#F5F5F7;">test123</code>
-              </p>
               <p class="caption" id="login-error" style="color:#FF453A;margin-bottom:12px;display:none;"></p>
               <button type="submit" class="btn-primary" style="width:100%;">Sign in</button>
             </form>
@@ -385,12 +382,10 @@
       tabTeacher.setAttribute('aria-selected', tab === 'teacher');
       if (tab === 'student') {
         idLabel.textContent = 'School ID Card';
-        idInput.placeholder = 'e.g. 9B-14';
-        hintEl.innerHTML = 'Sample Student: <code style="color:#F5F5F7;">9B-14</code> / <code style="color:#F5F5F7;">test123</code>';
+        idInput.placeholder = 'Enter School ID Card';
       } else {
         idLabel.textContent = 'School Email';
-        idInput.placeholder = 'e.g. priya@school.edu.in';
-        hintEl.innerHTML = 'Sample Teacher: <code style="color:#F5F5F7;">priya@school.edu.in</code> / <code style="color:#F5F5F7;">test123</code>';
+        idInput.placeholder = 'Enter School Email';
       }
     }
 

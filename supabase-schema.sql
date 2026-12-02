@@ -27,6 +27,7 @@ create table if not exists public.students (
   roll_no text,
   mobile text,
   status text not null default 'pending_enquiry',
+  score integer not null default 0,
   created_at timestamptz default now()
 );
 

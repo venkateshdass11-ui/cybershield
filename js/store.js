@@ -84,6 +84,9 @@
       state.topicHistory[topicId] = state.topicHistory[topicId].slice(-20);
     }
     saveState();
+    if (state.user && state.user.role === 'student' && window.CyberSupabase && window.CyberSupabase.updateStudentScoreInSupabase) {
+      window.CyberSupabase.updateStudentScoreInSupabase(state.user.name, getOverallScore());
+    }
   }
 
   function generateReportId() {
