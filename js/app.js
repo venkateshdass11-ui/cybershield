@@ -48,7 +48,7 @@
     const currentHash = window.location.hash || '#landing';
     const navbarEl = document.querySelector('.navbar');
     const footerEl = document.querySelector('.footer');
-    const isAuthScreen = (currentHash === '#login' && !user) || currentHash === '#register-school';
+    const isAuthScreen = (currentHash === '#login' && !user) || currentHash === '#register-school' || (currentHash === '#admin' && (!user || user.role !== 'admin'));
     if (navbarEl) {
       navbarEl.style.display = isAuthScreen ? 'none' : '';
     }
