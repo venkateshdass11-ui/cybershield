@@ -1579,9 +1579,13 @@
               </div>
             </div>
             <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:12px;">
-              <div class="form-group" style="margin-bottom:0;flex:1;min-width:200px;">
+              <div class="form-group" style="margin-bottom:0;flex:1;min-width:180px;">
                 <label class="form-label" for="ts-mobile">Mobile Number</label>
                 <input class="form-input" id="ts-mobile" type="tel" placeholder="e.g. 9876543210" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;flex:1;min-width:180px;">
+                <label class="form-label" for="ts-password">Student Password</label>
+                <input class="form-input" id="ts-password" type="text" placeholder="Set login password" required />
               </div>
               <button type="submit" class="btn-primary" id="ts-submit-btn">Save &amp; Send for Admin Enquiry</button>
               <label class="btn-secondary" style="cursor:pointer;">
@@ -1620,7 +1624,8 @@
           classGrade: document.getElementById('ts-class').value,
           section: document.getElementById('ts-sec').value.trim().toUpperCase(),
           rollNo: document.getElementById('ts-roll').value.trim(),
-          mobile: document.getElementById('ts-mobile').value.trim()
+          mobile: document.getElementById('ts-mobile').value.trim(),
+          password: document.getElementById('ts-password').value.trim()
         });
         await window.CyberSupabase.saveStudentToSupabase(stu);
         renderStaffDashboard('roster');

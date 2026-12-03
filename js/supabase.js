@@ -117,6 +117,7 @@
         section: stu.section,
         roll_no: String(stu.rollNo),
         mobile: stu.mobile || '',
+        password: stu.password || 'test123',
         status: 'pending_enquiry'
       };
       try {
@@ -243,8 +244,11 @@
               .eq('card_id', cardId)
               .maybeSingle();
             if (data) {
-              if (data.schools && data.schools.status !== 'approved') {
-                return { ok: false, error: 'Your school registration is still pending admin approval.' };
+              if (data.status && data.status !== 'approved') {
+                return { ok: false, error: 'Your student record is still pending Admin enquiry approval. Please check back soon.' };
+              }
+              if (data.password && data.password !== password) {
+                return { ok: false, error: 'Incorrect password for this School ID Card. Please check with your teacher.' };
               }
               return { ok: true, role: 'student', name: data.name, classGrade: `Class ${data.class_grade}${data.section || ''}` };
             }
@@ -260,6 +264,9 @@
         if (found) {
           if (found.status && found.status !== 'approved') {
             return { ok: false, error: 'Your student record is still pending Admin enquiry approval. Please check back soon.' };
+          }
+          if (found.password && found.password !== password) {
+            return { ok: false, error: 'Incorrect password for this School ID Card. Please check with your teacher.' };
           }
           return { ok: true, role: 'student', name: found.name, classGrade: `Class ${found.classGrade}${found.section}` };
         }

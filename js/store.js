@@ -178,7 +178,7 @@
       saveState();
       return added;
     },
-    saveStudentForEnquiry: ({ id, name, classGrade, section, rollNo, mobile }) => {
+    saveStudentForEnquiry: ({ id, name, classGrade, section, rollNo, mobile, password }) => {
       if (id) {
         const target = state.students.find(s => s.id === id);
         if (target) {
@@ -187,6 +187,7 @@
           target.section = section;
           target.rollNo = rollNo;
           target.mobile = mobile;
+          if (password) target.password = password;
           target.status = 'pending_enquiry';
           saveState();
           return target;
@@ -199,6 +200,7 @@
         section,
         rollNo,
         mobile,
+        password: password || 'test123',
         status: 'pending_enquiry'
       };
       state.students.unshift(created);
