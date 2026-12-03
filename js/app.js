@@ -356,6 +356,7 @@
               <div class="form-group">
                 <label class="form-label" for="login-pw" style="color:#F5F5F7;">Password</label>
                 <input class="form-input" id="login-pw" type="password" placeholder="Enter password" style="background:#000000;color:#F5F5F7;border-color:rgba(255,255,255,0.2);" required />
+                <p class="caption" id="stu-pw-guide" style="margin:6px 0 0;color:#A1A1A6;font-size:12px;">Password must be at least 8 characters with 1 uppercase letter, 1 number, and 1 special character.</p>
               </div>
               <p class="caption" id="login-error" style="color:#FF453A;margin-bottom:12px;display:none;"></p>
               <button type="submit" class="btn-primary" style="width:100%;">Sign in</button>
@@ -374,12 +375,15 @@
     const idInput = document.getElementById('login-id');
     const hintEl = document.getElementById('login-sample-hint');
 
+    const pwGuide = document.getElementById('stu-pw-guide');
+
     function setTab(tab) {
       selectedTab = tab;
       tabStudent.classList.toggle('active', tab === 'student');
       tabTeacher.classList.toggle('active', tab === 'teacher');
       tabStudent.setAttribute('aria-selected', tab === 'student');
       tabTeacher.setAttribute('aria-selected', tab === 'teacher');
+      if (pwGuide) pwGuide.style.display = tab === 'student' ? 'block' : 'none';
       if (tab === 'student') {
         idLabel.textContent = 'School ID Card';
         idInput.placeholder = 'Enter School ID Card';
