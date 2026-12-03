@@ -150,6 +150,15 @@
       return false;
     },
 
+    async updateStudentPasswordInSupabase(cardId, newPassword) {
+      if (!sb || !cardId) return false;
+      try {
+        const { error } = await sb.from('students').update({ password: newPassword }).eq('card_id', cardId.toUpperCase());
+        return !error;
+      } catch {}
+      return false;
+    },
+
     async syncLocalToSupabase() {
       if (!sb) return { ok: false, error: 'Supabase client not loaded.' };
       const localStudents = window.CyberStore ? window.CyberStore.getState().students : [];
@@ -250,7 +259,7 @@
               if (data.password && data.password !== password) {
                 return { ok: false, error: 'Incorrect password for this School ID Card. Please check with your teacher.' };
               }
-              return { ok: true, role: 'student', name: data.name, classGrade: `Class ${data.class_grade}${data.section || ''}` };
+              return { ok: true, role: 'student', name: data.name, classGrade: `Class ${data.class_grade}${data.section || ''}`, cardId, needsPasswordSetup: data.password === 'test123' };
             }
           } catch {}
         }

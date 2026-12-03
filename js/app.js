@@ -416,6 +416,42 @@
         errEl.style.display = 'block';
         return;
       }
+      if (res.role === 'student' && res.needsPasswordSetup) {
+        main.innerHTML = `
+          <section class="section-dark" style="min-height:86vh;display:flex;align-items:center;padding:80px 20px;">
+            <div class="container" style="max-width:440px;width:100%;">
+              <div class="card-dark" style="padding:40px;border:1px solid rgba(255,255,255,0.12);">
+                <h1 class="card-title" style="font-size:26px;color:#F5F5F7;">Set Your Real Password</h1>
+                <p class="caption" style="color:#A1A1A6;margin-bottom:20px;">First-time login: please replace the temporary password with a strong personal password.</p>
+                <form id="stu-setup-pw-form">
+                  <div class="form-group">
+                    <label class="form-label" for="stu-new-pw" style="color:#F5F5F7;">New Password</label>
+                    <input class="form-input" id="stu-new-pw" type="password" placeholder="Create strong password" style="background:#000000;color:#F5F5F7;border-color:rgba(255,255,255,0.2);" required />
+                    <p class="caption" style="margin:6px 0 0;color:#A1A1A6;font-size:12px;">At least 8 characters, 1 uppercase letter, 1 number, and 1 special character.</p>
+                  </div>
+                  <p class="caption" id="stu-pw-err" style="color:#FF9F0A;margin-bottom:12px;display:none;"></p>
+                  <button type="submit" class="btn-primary" style="width:100%;">Save Password &amp; Continue</button>
+                </form>
+              </div>
+            </div>
+          </section>
+        `;
+        document.getElementById('stu-setup-pw-form').addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const npw = document.getElementById('stu-new-pw').value;
+          const nerr = document.getElementById('stu-pw-err');
+          const valid = npw.length >= 8 && /[A-Z]/.test(npw) && /[0-9]/.test(npw) && /[^A-Za-z0-9]/.test(npw) && npw !== 'test123';
+          if (!valid) {
+            nerr.textContent = 'Please enter a strong password (8+ chars, 1 uppercase, 1 number, 1 special character). Normal/simple passwords are not allowed.';
+            nerr.style.display = 'block';
+            return;
+          }
+          await window.CyberSupabase.updateStudentPasswordInSupabase(res.cardId, npw);
+          CyberStore.login(res.role, res.name, res.classGrade || 'Student');
+          window.location.hash = '#landing';
+        });
+        return;
+      }
       CyberStore.login(res.role, res.name, res.classGrade || 'Staff');
       window.location.hash = res.role === 'student' ? '#landing' : (res.role === 'teacher' ? '#staff' : '#admin');
     });
