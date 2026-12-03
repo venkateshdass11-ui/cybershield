@@ -217,20 +217,21 @@
           } catch {}
         }
 
-        // Check approved school domain
+        // Check approved school domain or admin_email in Supabase
         const domain = emailLower.split('@')[1];
         const schools = await this.listSchools();
-        const matched = schools.find(s => s.domain === domain);
-        if (!matched) {
+        const approvedSchool = schools.find(s => (s.domain === domain || s.admin_email === emailLower) && s.status === 'approved');
+        if (approvedSchool) {
+          if (approvedSchool.admin_password && approvedSchool.admin_password !== password) {
+            return { ok: false, error: 'Incorrect password for this school.' };
+          }
+          return { ok: true, role: 'teacher', name: emailLower.split('@')[0], school: approvedSchool.name };
+        }
+        const pendingOrRejected = schools.find(s => s.domain === domain || s.admin_email === emailLower);
+        if (!pendingOrRejected) {
           return { ok: false, error: 'This school domain is not registered yet. Please register your school first.' };
         }
-        if (matched.status !== 'approved') {
-          return { ok: false, error: 'Your school registration is pending Admin approval. You can access the Teacher Dashboard once approved.' };
-        }
-        if (matched.admin_password && matched.admin_password !== password) {
-          return { ok: false, error: 'Incorrect password for this school.' };
-        }
-        return { ok: true, role: 'teacher', name: emailLower.split('@')[0], school: matched.name };
+        return { ok: false, error: 'Your school registration is pending Admin approval. You can access the Teacher Dashboard once approved.' };
       } else {
         // Student login via School Identity Card / Roll No
         const cardId = id.toUpperCase();
